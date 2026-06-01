@@ -1,0 +1,277 @@
+/* =============================================
+   App.css — Global Styles
+   Theme: Warm editorial / soft terracotta palette
+   ============================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap");
+
+:root {
+  --cream: #faf7f2;
+  --terracotta: #c96a3f;
+  --terracotta-dark: #a5522e;
+  --sand: #e8ddd0;
+  --charcoal: #2c2825;
+  --muted: #7a6f66;
+  --soft-white: #fff9f4;
+  --error: #c0392b;
+  --success: #2e7d5e;
+  --border: #d9cfc4;
+  --shadow: 0 4px 24px rgba(44, 40, 37, 0.10);
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--cream);
+  color: var(--charcoal);
+  min-height: 100vh;
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  /* Subtle dot pattern background */
+  background-image: radial-gradient(circle, var(--sand) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Shared Card ── */
+.auth-card {
+  background: var(--soft-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem 2.75rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Branding ── */
+.brand-header {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.brand-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--terracotta);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.85rem;
+  font-size: 1.5rem;
+}
+
+.brand-header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  letter-spacing: -0.4px;
+}
+
+.brand-header p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+/* ── Form Elements ── */
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(201, 106, 63, 0.12);
+}
+
+.form-group input.error-field {
+  border-color: var(--error);
+}
+
+.error-msg {
+  font-size: 0.78rem;
+  color: var(--error);
+  margin-top: 0.3rem;
+}
+
+/* ── Radio Group (Gender) ── */
+.radio-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.2rem;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+  width: auto;
+  accent-color: var(--terracotta);
+}
+
+/* ── Submit Button ── */
+.btn-primary {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--terracotta);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 0.6rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+  background: var(--terracotta-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Link / Switch page ── */
+.switch-link {
+  text-align: center;
+  margin-top: 1.2rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.switch-link button {
+  background: none;
+  border: none;
+  color: var(--terracotta);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ── Global alert banners ── */
+.alert {
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.alert-success {
+  background: #edf7f2;
+  border: 1px solid #a8d5be;
+  color: var(--success);
+}
+
+.alert-error {
+  background: #fdf0f0;
+  border: 1px solid #f0b4b4;
+  color: var(--error);
+}
+
+/* ── Dashboard ── */
+.dashboard-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-card {
+  background: var(--soft-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 3rem 3.5rem;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.4s ease;
+}
+
+.dashboard-card h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-card p {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.btn-secondary {
+  padding: 0.65rem 1.4rem;
+  border: 1.5px solid var(--terracotta);
+  background: transparent;
+  color: var(--terracotta);
+  border-radius: 8px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--terracotta);
+  color: #fff;
+}
